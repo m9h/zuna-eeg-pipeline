@@ -1,1 +1,8 @@
 jupyterlab>3.0
+mne
+zuna
+transformers
+diffusers
+mne-bids
+nibabel
+specparam

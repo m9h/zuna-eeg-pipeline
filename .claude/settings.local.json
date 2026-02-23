@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"\nimport mne\nfrom mne_bids import BIDSPath, read_raw_bids, get_entity_vals\nbids_root = '/data/ds000117'\nsubjects = get_entity_vals\\(bids_root, 'subject'\\)\nprint\\('Subjects:', subjects\\)\nbids_path = BIDSPath\\(subject='01', session='meg', task='facerecognition', run='01', datatype='meg', extension='.fif', root=bids_root\\)\nraw = read_raw_bids\\(bids_path=bids_path, verbose=False\\)\nprint\\('Channels:', raw.get_channel_types\\(\\)\\)\neeg_chs = [c for c,t in zip\\(raw.ch_names, raw.get_channel_types\\(\\)\\) if t=='eeg']\nprint\\(f'EEG channels: {len\\(eeg_chs\\)}', eeg_chs[:5]\\)\n\" 2>&1 | tail -30)",
+      "Bash(python -c \"import zuna; help\\(zuna\\)\" 2>&1 | head -80)",
+      "Bash(python -c \"import zuna; help\\(zuna.preprocessing\\)\" 2>&1)",
+      "Bash(python -c \"import zuna; print\\(dir\\(zuna\\)\\)\" 2>&1)",
+      "Bash(python -c \"import zuna; help\\(zuna.pt_to_fif\\)\" 2>&1)",
+      "Bash(python zuna_batch_eval.py 2>&1 | tee /tmp/zuna_run.log | head -120)",
+      "Bash(python -c \"import torch; print\\(torch.__version__\\); print\\(torch.cuda.is_available\\(\\)\\); print\\(torch.cuda.get_device_properties\\(0\\) if torch.cuda.is_available\\(\\) else 'no cuda'\\)\" 2>&1 | grep -v Warning | grep -v UserWarning | grep -v \"warn\\(\")",
+      "Bash(tee /tmp/zuna_run3.log)",
+      "Bash(python3 zuna_batch_eval.py 2>&1)",
+      "Bash(MASTER_PORT=29505 python3:*)",
+      "Bash(python3 -c \"import zuna; print\\(zuna.__file__\\)\")",
+      "Bash(python3 -c \"import zuna; print\\(zuna.__path__\\)\")"
+    ]
+  }
+}

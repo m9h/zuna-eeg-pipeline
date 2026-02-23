@@ -110,3 +110,7 @@ execution:
           target: /data/tensorboard/logs/
           description: Tensorboard Log Files
           options: volumeName=tensorboard-logs-volume
+        - type: host
+          target: /data/ds000117/
+          description: MNE Sample Dataset (Henson & Wakefield Dataset)
+          options: ""
